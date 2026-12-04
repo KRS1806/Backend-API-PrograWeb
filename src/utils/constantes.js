@@ -1,0 +1,47 @@
+const ROLES = Object.freeze({
+  ADMINISTRADOR: 'administrador',
+  ORGANIZADOR: 'organizador',
+  ASISTENTE: 'asistente',
+});
+
+const ESTADOS_USUARIO = Object.freeze({
+  ACTIVO: 'activo',
+  SUSPENDIDO: 'suspendido',
+});
+
+const ESTADOS_EVENTO = Object.freeze({
+  BORRADOR: 'borrador',
+  PUBLICADO: 'publicado',
+  CANCELADO: 'cancelado',
+  FINALIZADO: 'finalizado',
+});
+
+const ESTADOS_RESERVACION = Object.freeze({
+  CONFIRMADA: 'confirmada',
+  CANCELADA: 'cancelada',
+});
+
+const ESTADOS_ENTRADA = Object.freeze({
+  VALIDA: 'valida',
+  USADA: 'usada',
+});
+
+const TIPOS_TOKEN = Object.freeze({
+  VERIFICACION_CORREO: 'verificacion_correo',
+  RECUPERACION_CONTRASENA: 'recuperacion_contrasena',
+});
+
+const VIGENCIA_TOKENS_MS = Object.freeze({
+  [TIPOS_TOKEN.VERIFICACION_CORREO]: 24 * 60 * 60 * 1000,
+  [TIPOS_TOKEN.RECUPERACION_CONTRASENA]: 60 * 60 * 1000,
+});
+
+module.exports = {
+  ROLES,
+  ESTADOS_USUARIO,
+  ESTADOS_EVENTO,
+  ESTADOS_RESERVACION,
+  ESTADOS_ENTRADA,
+  TIPOS_TOKEN,
+  VIGENCIA_TOKENS_MS,
+};
