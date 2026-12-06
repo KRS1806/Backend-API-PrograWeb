@@ -24,6 +24,7 @@ const ESTADOS_RESERVACION = Object.freeze({
 const ESTADOS_ENTRADA = Object.freeze({
   VALIDA: 'valida',
   USADA: 'usada',
+  ANULADA: 'anulada',
 });
 
 const TIPOS_TOKEN = Object.freeze({
