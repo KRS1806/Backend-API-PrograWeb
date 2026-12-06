@@ -32,7 +32,20 @@ const contar = (filtro) => Usuario.countDocuments(filtro);
 
 const actualizarPorId = (id, cambios) => Usuario.findByIdAndUpdate(id, cambios, { new: true, runValidators: true });
 
+const contarPorRolYEstado = async () => {
+  const [resultado] = await Usuario.aggregate([
+    {
+      $facet: {
+        porRol: [{ $group: { _id: '$rol', total: { $sum: 1 } } }],
+        porEstado: [{ $group: { _id: '$estado', total: { $sum: 1 } } }],
+      },
+    },
+  ]);
+  return resultado;
+};
+
 module.exports = {
+  contarPorRolYEstado,
   crear,
   listar,
   contar,

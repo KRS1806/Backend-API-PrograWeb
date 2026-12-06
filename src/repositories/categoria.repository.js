@@ -10,4 +10,7 @@ const actualizarPorId = (id, cambios) => Categoria.findByIdAndUpdate(id, cambios
 
 const eliminarPorId = (id) => Categoria.findByIdAndDelete(id);
 
-module.exports = { crear, listar, buscarPorId, actualizarPorId, eliminarPorId };
+const contar = () => Categoria.countDocuments();
+
+module.exports = {
+  contar, crear, listar, buscarPorId, actualizarPorId, eliminarPorId };
