@@ -8,10 +8,12 @@ const { limitadorPeticiones } = require('./middlewares/limitadorPeticiones');
 const rutaNoEncontrada = require('./middlewares/rutaNoEncontrada');
 const manejadorErrores = require('./middlewares/manejadorErrores');
 const rutas = require('./routes');
+const rutasDocs = require('./routes/docs.routes');
 
 const crearApp = () => {
   const app = express();
 
+  app.use('/docs', rutasDocs);
   app.use(helmet());
   app.use(cors({ origin: entorno.origenesPermitidos, credentials: true }));
   if (entorno.ambiente !== 'test') app.use(morgan('dev'));
