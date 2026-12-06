@@ -1,7 +1,14 @@
 require('dotenv').config({ quiet: true });
 
 const variablesObligatorias = ['MONGODB_URI', 'JWT_SECRETO'];
-const variablesObligatoriasEnProduccion = ['RESEND_API_KEY', 'GOOGLE_CLIENT_ID'];
+const variablesObligatoriasEnProduccion = [
+  'RESEND_API_KEY',
+  'GOOGLE_CLIENT_ID',
+  'AWS_REGION',
+  'AWS_ACCESS_KEY_ID',
+  'AWS_SECRET_ACCESS_KEY',
+  'S3_BUCKET',
+];
 
 const validarVariablesObligatorias = () => {
   const requeridas =
@@ -27,6 +34,10 @@ const entorno = {
   resendApiKey: process.env.RESEND_API_KEY,
   correoRemitente: process.env.CORREO_REMITENTE || 'EventHub <onboarding@resend.dev>',
   urlFrontend: process.env.URL_FRONTEND || 'http://localhost:5173',
+  awsRegion: process.env.AWS_REGION,
+  awsAccessKeyId: process.env.AWS_ACCESS_KEY_ID,
+  awsSecretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+  s3Bucket: process.env.S3_BUCKET,
 };
 
 module.exports = { entorno, validarVariablesObligatorias };

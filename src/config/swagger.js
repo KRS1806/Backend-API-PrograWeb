@@ -20,6 +20,7 @@ const definicion = {
     { name: 'Reservaciones' },
     { name: 'Entradas' },
     { name: 'Comentarios' },
+    { name: 'Archivos' },
     { name: 'Dashboard' },
     { name: 'Administración' },
   ],

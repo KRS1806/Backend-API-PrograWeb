@@ -8,6 +8,7 @@ const rutasReservaciones = require('./reservaciones.routes');
 const rutasEntradas = require('./entradas.routes');
 const rutasDashboard = require('./dashboard.routes');
 const rutasAdmin = require('./admin.routes');
+const rutasAlmacenamiento = require('./almacenamiento.routes');
 const { rutasComentariosDeEvento, rutasComentarios } = require('./comentarios.routes');
 
 const rutas = Router();
@@ -23,5 +24,6 @@ rutas.use('/tickets', rutasEntradas);
 rutas.use('/dashboard', rutasDashboard);
 rutas.use('/admin', rutasAdmin);
 rutas.use('/comments', rutasComentarios);
+rutas.use('/uploads', rutasAlmacenamiento);
 
 module.exports = rutas;

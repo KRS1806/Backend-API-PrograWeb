@@ -37,8 +37,21 @@ const VIGENCIA_TOKENS_MS = Object.freeze({
   [TIPOS_TOKEN.RECUPERACION_CONTRASENA]: 60 * 60 * 1000,
 });
 
+const EXTENSIONES_POR_TIPO_IMAGEN = Object.freeze({
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+});
+
+const CARPETAS_ALMACENAMIENTO = Object.freeze({
+  IMAGENES_EVENTOS: 'eventos',
+  REPORTES: 'reportes',
+});
+
 module.exports = {
   ROLES,
+  EXTENSIONES_POR_TIPO_IMAGEN,
+  CARPETAS_ALMACENAMIENTO,
   ESTADOS_USUARIO,
   ESTADOS_EVENTO,
   ESTADOS_RESERVACION,

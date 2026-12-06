@@ -84,6 +84,12 @@
  *         estado: { type: string, enum: [activo, suspendido] }
  *         correoVerificado: { type: boolean }
  *         creadoEn: { type: string, format: date-time }
+ *     UrlPrefirmada:
+ *       type: object
+ *       properties:
+ *         url: { type: string }
+ *         clave: { type: string, example: eventos/1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed.jpg }
+ *         expiraEnSegundos: { type: integer }
  *     Categoria:
  *       type: object
  *       properties:
