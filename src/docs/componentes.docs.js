@@ -122,6 +122,8 @@
  *         espaciosDisponibles: { type: integer }
  *         precio: { type: number, description: Informativo; 0 es gratuito }
  *         estado: { type: string, enum: [borrador, publicado, cancelado, finalizado] }
+ *         imagenClave: { type: string, nullable: true, example: eventos/3f2b8c1a-9d4e-4f6a-8b7c-1e2d3f4a5b6c.jpg }
+ *         imagenUrl: { type: string, nullable: true, description: URL firmada de lectura (vence en 15 minutos) }
  *         organizador: { type: object, properties: { id: { type: string }, nombre: { type: string } } }
  *         creadoEn: { type: string, format: date-time }
  *     Asistente:

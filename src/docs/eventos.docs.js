@@ -44,6 +44,7 @@
  *               fecha: { type: string, format: date-time, description: Debe ser futura }
  *               capacidadMaxima: { type: integer, minimum: 1, maximum: 100000 }
  *               precio: { type: number, minimum: 0, default: 0 }
+ *               imagenClave: { type: string, description: Clave devuelta por POST /api/uploads/presign (eventos/<uuid>.jpg|png|webp) }
  *     responses:
  *       201:
  *         description: Evento creado. El organizador sale de la sesión.
@@ -121,6 +122,7 @@
  *               fecha: { type: string, format: date-time }
  *               capacidadMaxima: { type: integer }
  *               precio: { type: number }
+ *               imagenClave: { type: string, nullable: true, description: Clave de /api/uploads/presign; null quita la imagen }
  *     responses:
  *       200:
  *         description: Evento actualizado
