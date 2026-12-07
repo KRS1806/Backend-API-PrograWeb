@@ -1,5 +1,5 @@
 const { z } = require('zod');
-const { ESTADOS_EVENTO } = require('../utils/constantes');
+const { ESTADOS_EVENTO, CARPETAS_ALMACENAMIENTO, EXTENSIONES_POR_TIPO_IMAGEN } = require('../utils/constantes');
 const { esquemaPaginacion } = require('../utils/paginacion');
 const { idMongo } = require('./comunes.validator');
 
@@ -38,6 +38,16 @@ const precio = z
   .min(0, 'El precio no puede ser negativo')
   .max(10000000, 'El precio es demasiado alto');
 
+// Solo se aceptan claves con el formato que genera POST /uploads/presign (eventos/<uuid>.<extensión>),
+// así un evento no puede apuntar a otra carpeta del bucket (por ejemplo, reportes/)
+const extensionesImagen = Object.values(EXTENSIONES_POR_TIPO_IMAGEN).join('|');
+const patronImagenClave = new RegExp(
+  `^${CARPETAS_ALMACENAMIENTO.IMAGENES_EVENTOS}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(${extensionesImagen})$`
+);
+const imagenClave = z
+  .string({ error: 'La imagen debe ser una clave de archivo' })
+  .regex(patronImagenClave, 'La imagen no es válida; súbela primero con /api/uploads/presign');
+
 const esquemaCrearEvento = z.object({
   nombre,
   descripcion,
@@ -46,6 +56,7 @@ const esquemaCrearEvento = z.object({
   fecha,
   capacidadMaxima,
   precio: precio.default(0),
+  imagenClave: imagenClave.optional(),
 });
 
 const esquemaEditarEvento = z
@@ -57,6 +68,8 @@ const esquemaEditarEvento = z
     fecha: fecha.optional(),
     capacidadMaxima: capacidadMaxima.optional(),
     precio: precio.optional(),
+    // null quita la imagen del evento
+    imagenClave: imagenClave.nullable().optional(),
   })
   .refine((datos) => Object.keys(datos).length > 0, 'Debes enviar al menos un campo para editar');
 
