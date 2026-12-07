@@ -22,6 +22,9 @@ const errorNoEncontrado = (mensaje = 'El recurso solicitado no existe') =>
 const errorConflicto = (mensaje, detalles) =>
   crearErrorApi({ estado: 409, codigo: 'CONFLICTO', mensaje, detalles });
 
+const errorServicioNoDisponible = (mensaje = 'El servicio no está disponible, intenta de nuevo más tarde') =>
+  crearErrorApi({ estado: 502, codigo: 'SERVICIO_NO_DISPONIBLE', mensaje });
+
 module.exports = {
   crearErrorApi,
   errorSolicitudInvalida,
@@ -29,4 +32,5 @@ module.exports = {
   errorProhibido,
   errorNoEncontrado,
   errorConflicto,
+  errorServicioNoDisponible,
 };

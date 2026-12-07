@@ -53,6 +53,7 @@ const OPERACIONES_ESPERADAS = [
   'GET /admin/comments',
   'POST /uploads/presign',
   'GET /uploads/url',
+  'POST /reports',
 ];
 
 const METODOS_HTTP = ['get', 'post', 'patch', 'put', 'delete'];

@@ -21,6 +21,7 @@ const definicion = {
     { name: 'Entradas' },
     { name: 'Comentarios' },
     { name: 'Archivos' },
+    { name: 'Reportes' },
     { name: 'Dashboard' },
     { name: 'Administración' },
   ],

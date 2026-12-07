@@ -8,6 +8,8 @@ const variablesObligatoriasEnProduccion = [
   'AWS_ACCESS_KEY_ID',
   'AWS_SECRET_ACCESS_KEY',
   'S3_BUCKET',
+  'REPORTES_URL',
+  'REPORTES_CLAVE_API',
 ];
 
 const validarVariablesObligatorias = () => {
@@ -38,6 +40,8 @@ const entorno = {
   awsAccessKeyId: process.env.AWS_ACCESS_KEY_ID,
   awsSecretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
   s3Bucket: process.env.S3_BUCKET,
+  reportesUrl: process.env.REPORTES_URL,
+  reportesClaveApi: process.env.REPORTES_CLAVE_API,
 };
 
 module.exports = { entorno, validarVariablesObligatorias };

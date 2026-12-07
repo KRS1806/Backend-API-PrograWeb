@@ -43,6 +43,8 @@ const EXTENSIONES_POR_TIPO_IMAGEN = Object.freeze({
   'image/webp': 'webp',
 });
 
+const FORMATOS_REPORTE = Object.freeze(['pdf', 'csv']);
+
 const CARPETAS_ALMACENAMIENTO = Object.freeze({
   IMAGENES_EVENTOS: 'eventos',
   REPORTES: 'reportes',
@@ -52,6 +54,7 @@ module.exports = {
   ROLES,
   EXTENSIONES_POR_TIPO_IMAGEN,
   CARPETAS_ALMACENAMIENTO,
+  FORMATOS_REPORTE,
   ESTADOS_USUARIO,
   ESTADOS_EVENTO,
   ESTADOS_RESERVACION,
